@@ -1,0 +1,39 @@
+.menu-category {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+}
+
+.menu-category h2 {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.menu-item-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.menu-item-header h3 {
+  margin: 0;
+}
+
+.menu-item-price {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+.menu-item p {
+  margin: 0.3rem 0 0;
+}
