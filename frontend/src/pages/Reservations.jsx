@@ -1,203 +1,146 @@
-import React, { useState } from "react";
-import { createReservation } from "../api";
-import "../styles/reservations.css";
+import { useState } from 'react'
+import { submitReservation } from '../utils/api'
+//import { submitReservation, DEMO_SOLD_OUT_SLOT } from '../utils/mockApi'
+import './Reservations.css'
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const INITIAL_FORM = {
-  date: "",
-  time: "",
-  guests: "2",
-  customer_name: "",
-  email: "",
-  phone_number: "",
-};
-
-function validate(form) {
-  const errors = {};
-  if (!form.customer_name.trim()) errors.customer_name = "Please tell us your name.";
-  if (!EMAIL_RE.test(form.email)) errors.email = "Enter a valid email address.";
-  if (!form.date) errors.date = "Choose a date.";
-  if (!form.time) errors.time = "Choose a time.";
-  const guests = Number(form.guests);
-  if (!guests || guests < 1 || guests > 20) {
-    errors.guests = "Party size must be between 1 and 20.";
-  }
-  return errors;
+const initialForm = {
+  timeSlot: '',
+  guests: 2,
+  name: '',
+  email: '',
+  phone: '',
 }
 
-export default function Reservations() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-  const [result, setResult] = useState(null); // { type, message }
+function Reservations() {
+  const [form, setForm] = useState(initialForm)
+  const [errors, setErrors] = useState({})
+  const [result, setResult] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
 
-  function update(field, value) {
-    setForm((f) => ({ ...f, [field]: value }));
+  function updateField(field, value) {
+    setForm((f) => ({ ...f, [field]: value }))
+  }
+
+  function validate() {
+    const newErrors = {}
+    if (!form.timeSlot) newErrors.timeSlot = 'Please select a date and time.'
+    if (!form.guests || form.guests < 1) newErrors.guests = 'Please enter at least 1 guest.'
+    if (!form.name.trim()) newErrors.name = 'Please enter your name.'
+    if (!form.email.trim()) {
+      newErrors.email = 'Please enter your email address.'
+    } else if (!EMAIL_REGEX.test(form.email.trim())) {
+      newErrors.email = 'Please enter a valid email address.'
+    }
+    return newErrors
   }
 
   async function handleSubmit(e) {
-    e.preventDefault();
-    const validationErrors = validate(form);
-    setErrors(validationErrors);
-    if (Object.keys(validationErrors).length > 0) {
-      setResult(null);
-      return;
-    }
+    e.preventDefault()
+    const validationErrors = validate()
+    setErrors(validationErrors)
+    setResult(null)
 
-    setSubmitting(true);
-    setResult(null);
-    try {
-      const time_slot = `${form.date}T${form.time}:00`;
-      const { ok, data } = await createReservation({
-        customer_name: form.customer_name,
-        email: form.email,
-        phone_number: form.phone_number,
-        time_slot,
-        guests: form.guests,
-      });
+    if (Object.keys(validationErrors).length > 0) return
 
-      if (ok && data.success) {
-        setResult({ type: "success", message: data.message });
-        setForm(INITIAL_FORM);
-        setErrors({});
-      } else {
-        setResult({
-          type: "error",
-          message:
-            data.message ||
-            (data.errors && Object.values(data.errors).join(" ")) ||
-            "We couldn't complete that booking. Please try again.",
-        });
-      }
-    } catch (err) {
-      setResult({
-        type: "error",
-        message: "Network error — please confirm the backend server is running.",
-      });
-    } finally {
-      setSubmitting(false);
+    setSubmitting(true)
+    const response = await submitReservation(form)
+    setSubmitting(false)
+    setResult(response)
+
+    if (response.success) {
+      setForm(initialForm)
     }
   }
 
-  const today = new Date().toISOString().split("T")[0];
-
   return (
-    <>
-      <section className="page-hero page-hero--reservations">
-        <div className="container">
-          <span className="eyebrow" style={{ color: "var(--color-gold-soft)" }}>
-            Reservations
-          </span>
-          <h1>Save your table.</h1>
+    <div className="container section reservations-page">
+      <div className="section-title">
+        <span className="eyebrow">Book Your Table</span>
+        <h1>Reservations</h1>
+        <p>
+          Reserve your table at Café Fausse. We'll confirm your booking and
+          assign your table instantly.
+        </p>
+      </div>
+
+      <form className="reservation-form" onSubmit={handleSubmit} noValidate>
+        <div className="field">
+          <label htmlFor="timeSlot">Date &amp; Time</label>
+          <input
+            id="timeSlot"
+            type="datetime-local"
+            value={form.timeSlot}
+            onChange={(e) => updateField('timeSlot', e.target.value)}
+          />
+          {errors.timeSlot && <span className="field-error">{errors.timeSlot}</span>}
+          <button
+            type="button"
+            className="field-hint-btn"
+            onClick={() => updateField('timeSlot', DEMO_SOLD_OUT_SLOT)}
+          >
+            Demo tip: click to try a fully booked time slot
+          </button>
         </div>
-      </section>
 
-      <section className="section">
-        <div className="container reservations__layout">
-          <div className="reservations__notes">
-            <h2>Good to know</h2>
-            <p>
-              We hold reservations for 15 minutes past the booked time. Parties
-              larger than 8 should call us directly at (202) 555-4567.
-            </p>
-            <p>
-              Every booking is confirmed instantly — if a time slot is fully
-              reserved, we'll ask you to pick another.
-            </p>
-          </div>
-
-          <form className="reservations__form card" onSubmit={handleSubmit} noValidate>
-            {result && (
-              <div className={`form-message form-message--${result.type}`} role="status">
-                {result.message}
-              </div>
-            )}
-
-            <div className="field-row">
-              <div className="field">
-                <label htmlFor="res-date">Date</label>
-                <input
-                  id="res-date"
-                  type="date"
-                  min={today}
-                  value={form.date}
-                  onChange={(e) => update("date", e.target.value)}
-                />
-                {errors.date && <span className="field-error">{errors.date}</span>}
-              </div>
-              <div className="field">
-                <label htmlFor="res-time">Time</label>
-                <input
-                  id="res-time"
-                  type="time"
-                  value={form.time}
-                  onChange={(e) => update("time", e.target.value)}
-                />
-                {errors.time && <span className="field-error">{errors.time}</span>}
-              </div>
-            </div>
-
-            <div className="field">
-              <label htmlFor="res-guests">Number of Guests</label>
-              <select
-                id="res-guests"
-                value={form.guests}
-                onChange={(e) => update("guests", e.target.value)}
-              >
-                {Array.from({ length: 20 }, (_, i) => i + 1).map((n) => (
-                  <option key={n} value={n}>
-                    {n} {n === 1 ? "guest" : "guests"}
-                  </option>
-                ))}
-              </select>
-              {errors.guests && <span className="field-error">{errors.guests}</span>}
-            </div>
-
-            <div className="field">
-              <label htmlFor="res-name">Name</label>
-              <input
-                id="res-name"
-                type="text"
-                value={form.customer_name}
-                onChange={(e) => update("customer_name", e.target.value)}
-                placeholder="Full name"
-              />
-              {errors.customer_name && (
-                <span className="field-error">{errors.customer_name}</span>
-              )}
-            </div>
-
-            <div className="field-row">
-              <div className="field">
-                <label htmlFor="res-email">Email Address</label>
-                <input
-                  id="res-email"
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => update("email", e.target.value)}
-                  placeholder="you@email.com"
-                />
-                {errors.email && <span className="field-error">{errors.email}</span>}
-              </div>
-              <div className="field">
-                <label htmlFor="res-phone">Phone Number (optional)</label>
-                <input
-                  id="res-phone"
-                  type="tel"
-                  value={form.phone_number}
-                  onChange={(e) => update("phone_number", e.target.value)}
-                  placeholder="(202) 555-0100"
-                />
-              </div>
-            </div>
-
-            <button className="btn btn--gold reservations__submit" type="submit" disabled={submitting}>
-              {submitting ? "Booking…" : "Confirm Reservation"}
-            </button>
-          </form>
+        <div className="field">
+          <label htmlFor="guests">Number of Guests</label>
+          <input
+            id="guests"
+            type="number"
+            min="1"
+            max="20"
+            value={form.guests}
+            onChange={(e) => updateField('guests', Number(e.target.value))}
+          />
+          {errors.guests && <span className="field-error">{errors.guests}</span>}
         </div>
-      </section>
-    </>
-  );
+
+        <div className="field">
+          <label htmlFor="name">Name</label>
+          <input
+            id="name"
+            type="text"
+            value={form.name}
+            onChange={(e) => updateField('name', e.target.value)}
+          />
+          {errors.name && <span className="field-error">{errors.name}</span>}
+        </div>
+
+        <div className="field">
+          <label htmlFor="email">Email Address</label>
+          <input
+            id="email"
+            type="email"
+            value={form.email}
+            onChange={(e) => updateField('email', e.target.value)}
+          />
+          {errors.email && <span className="field-error">{errors.email}</span>}
+        </div>
+
+        <div className="field">
+          <label htmlFor="phone">Phone Number (optional)</label>
+          <input
+            id="phone"
+            type="tel"
+            value={form.phone}
+            onChange={(e) => updateField('phone', e.target.value)}
+          />
+        </div>
+
+        <button type="submit" className="btn" disabled={submitting}>
+          {submitting ? 'Booking…' : 'Reserve Table'}
+        </button>
+      </form>
+
+      {result && (
+        <div className={`alert ${result.success ? 'alert-success' : 'alert-error'}`}>
+          {result.message}
+        </div>
+      )}
+    </div>
+  )
 }
+
+export default Reservations

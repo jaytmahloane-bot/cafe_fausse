@@ -1,36 +1,28 @@
-import React, { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
-import "../styles/navbar.css";
+import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
+import './Navbar.css'
 
-const LINKS = [
-  { to: "/", label: "Home", end: true },
-  { to: "/menu", label: "Menu" },
-  { to: "/reservations", label: "Reservations" },
-  { to: "/about", label: "About Us" },
-  { to: "/gallery", label: "Gallery" },
-];
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/menu', label: 'Menu' },
+  { to: '/reservations', label: 'Reservations' },
+  { to: '/about', label: 'About Us' },
+  { to: '/gallery', label: 'Gallery' },
+]
 
-export default function Navbar() {
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+function Navbar() {
+  const [open, setOpen] = useState(false)
 
   return (
-    <header className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-      <div className="container navbar__inner">
-        <NavLink to="/" className="navbar__brand" onClick={() => setOpen(false)}>
-          <span className="navbar__monogram">CF</span>
-          <span className="navbar__name">Café Fausse</span>
+    <header className="navbar">
+      <div className="container navbar-inner">
+        <NavLink to="/" className="navbar-brand" onClick={() => setOpen(false)}>
+          Café Fausse
         </NavLink>
 
         <button
-          className="navbar__toggle"
-          aria-label={open ? "Close menu" : "Open menu"}
+          className="navbar-toggle"
+          aria-label="Toggle navigation menu"
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
         >
@@ -39,15 +31,13 @@ export default function Navbar() {
           <span />
         </button>
 
-        <nav className={`navbar__links ${open ? "navbar__links--open" : ""}`}>
-          {LINKS.map((link) => (
+        <nav className={`navbar-links ${open ? 'is-open' : ''}`}>
+          {links.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
-              end={link.end}
-              className={({ isActive }) =>
-                "navbar__link" + (isActive ? " navbar__link--active" : "")
-              }
+              end={link.to === '/'}
+              className={({ isActive }) => (isActive ? 'active' : '')}
               onClick={() => setOpen(false)}
             >
               {link.label}
@@ -56,5 +46,7 @@ export default function Navbar() {
         </nav>
       </div>
     </header>
-  );
+  )
 }
+
+export default Navbar
