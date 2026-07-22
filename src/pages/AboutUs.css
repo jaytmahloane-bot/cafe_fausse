@@ -1,0 +1,42 @@
+.about-intro {
+  max-width: 720px;
+  margin: 0 auto 3.5rem;
+  text-align: center;
+}
+
+.founders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+  max-width: 860px;
+  margin: 0 auto 3.5rem;
+}
+
+.founder-card {
+  text-align: center;
+}
+
+.founder-card img {
+  border-radius: 50%;
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  margin: 0 auto 1.2rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.about-commitment {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+}
+
+@media (max-width: 640px) {
+  .founders-grid {
+    grid-template-columns: 1fr;
+  }
+}

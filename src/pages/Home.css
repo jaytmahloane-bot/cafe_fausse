@@ -1,0 +1,87 @@
+.hero {
+  position: relative;
+  height: 82vh;
+  min-height: 480px;
+  max-height: 720px;
+  overflow: hidden;
+}
+
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(20, 16, 14, 0.35) 0%, rgba(20, 16, 14, 0.65) 100%);
+}
+
+.hero-content {
+  color: #fff;
+  max-width: 640px;
+}
+
+.hero-content .eyebrow {
+  display: block;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--color-gold-light);
+  margin-bottom: 1rem;
+}
+
+.hero-content h1 {
+  color: #fff;
+}
+
+.hero-content p {
+  color: #ece5da;
+  font-size: 1.15rem;
+  max-width: 520px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero-outline {
+  color: #fff;
+  border-color: #fff;
+}
+
+.hero-outline:hover {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+}
+
+.info-card h3 {
+  color: var(--color-primary);
+}
+
+@media (max-width: 800px) {
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+}

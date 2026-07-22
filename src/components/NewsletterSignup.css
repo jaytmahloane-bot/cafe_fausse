@@ -1,0 +1,59 @@
+.newsletter {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 2.5rem;
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+.newsletter h3 {
+  color: #fff;
+}
+
+.newsletter p {
+  color: var(--color-gold-light);
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: 420px;
+  margin: 1.2rem auto 0;
+}
+
+.newsletter-form input {
+  flex: 1;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid transparent;
+}
+
+.newsletter-form .btn {
+  border-color: var(--color-gold);
+  background: var(--color-gold);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.newsletter-form .btn:hover {
+  background: var(--color-gold-light);
+  border-color: var(--color-gold-light);
+}
+
+.newsletter .field-error {
+  margin-top: 0.8rem;
+  color: #ffd7d7;
+  font-weight: 700;
+}
+
+.newsletter-success {
+  margin-top: 0.8rem;
+  font-weight: 700;
+  color: #d9f2dc;
+}
+
+@media (max-width: 520px) {
+  .newsletter-form {
+    flex-direction: column;
+  }
+}
