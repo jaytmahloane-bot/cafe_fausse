@@ -1,0 +1,27 @@
+:root {
+  /* Palette */
+  --color-ink: #1c1b1a;
+  --color-ink-soft: #2c2a28;
+  --color-ivory: #faf6ef;
+  --color-ivory-dim: #f1ead9;
+  --color-burgundy: #6b2737;
+  --color-burgundy-dark: #4b1a26;
+  --color-gold: #c9a44c;
+  --color-gold-soft: #e4cd93;
+  --color-sage: #7c8863;
+  --color-line: rgba(28, 27, 26, 0.14);
+  --color-line-light: rgba(250, 246, 239, 0.22);
+
+  /* Type */
+  --font-display: "Playfair Display", "Georgia", serif;
+  --font-body: "Jost", "Helvetica Neue", sans-serif;
+
+  /* Layout */
+  --max-width: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 2px;
+  --radius-md: 4px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
